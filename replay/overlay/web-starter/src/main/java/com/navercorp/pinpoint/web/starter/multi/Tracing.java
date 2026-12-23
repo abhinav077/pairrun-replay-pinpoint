@@ -41,8 +41,6 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import javax.sql.DataSource;
 import org.aopalliance.intercept.MethodInterceptor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.aop.framework.ProxyFactory;
 import org.springframework.asm.ClassReader;
 import org.springframework.asm.ClassVisitor;
@@ -110,7 +108,7 @@ class Tracing extends OncePerRequestFilter
   private static final Map<String, String> SYSTEMS =
       Map.of("PostgreSQL", "postgresql", "MySQL", "mysql", "MariaDB", "mariadb", "H2", "h2database");
 
-  private static final Logger log = LoggerFactory.getLogger(Tracing.class);
+  private static final System.Logger log = System.getLogger(Tracing.class.getName());
 
   /** The request this thread answers; none in a job, or while the app starts. */
   private final ThreadLocal<Request> current = new ThreadLocal<>();
@@ -710,7 +708,7 @@ class Tracing extends OncePerRequestFilter
 
   /** Tracing must never break the app: an error here only gets a line in the log, the first time. */
   private void failed(Throwable error) {
-    if (!failed) log.warn("Tracing: {}", error.toString());
+    if (!failed) log.log(System.Logger.Level.WARNING, "Tracing: " + error);
     failed = true;
   }
 }
