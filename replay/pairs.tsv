@@ -1,0 +1,44 @@
+pr14924	14924	3eb9e2f4dc2f2e7d3d2712fe6cd542488fd3048a	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	[#14921] Add experimental link heatmap stored in Pinot
+pr14933	14933	344e0a369f39e1110e19c6b7db46ac9779f103a6	3eb9e2f4dc2f2e7d3d2712fe6cd542488fd3048a	[#noissue] Bump Node.js from 22.23.4 to 24.24.0 for the web frontend
+pr14928	14928	f9ad89de053b2c9a5f6c2d08347b7a64f6c0f2b3	344e0a369f39e1110e19c6b7db46ac9779f103a6	[#noissue] Limit the span event count of a received span message
+pr14927	14927	148b01c8dea968f2ef11c002e93a9ba4bf03d70d	f9ad89de053b2c9a5f6c2d08347b7a64f6c0f2b3	[#noissue] Parse Node and .NET stack frames by index instead of regex
+pr14926	14926	d089b1ad240411fd703a8bbb34061f0905b9a2fb	148b01c8dea968f2ef11c002e93a9ba4bf03d70d	[#noissue] Limit the length of the OTel scope annotation
+pr14929	14929	3a32ed9aad3df96ba1626f7de33bb2c3101c7d49	d089b1ad240411fd703a8bbb34061f0905b9a2fb	[#noissue] Close an AutoCloseable sink when it is removed from the repository
+pr14930	14930	9614de9402715e199b4e44f26c3090548dbe3d00	3a32ed9aad3df96ba1626f7de33bb2c3101c7d49	[#noissue] Stop sending serviceName to APIs that do not depend on it
+pr14925	14925	8fcd1cc6ace8084231ba1817e9fb0bfd1ea14461	9614de9402715e199b4e44f26c3090548dbe3d00	[#noissue] Log when the realtime collector module is disabled
+pr14908	14908	620da8937184aa89b110003cd928cda397a4ca38	8fcd1cc6ace8084231ba1817e9fb0bfd1ea14461	[#noissue] Keep the selected servicemap node across inspector and realtime switches
+pr14922	14922	99ba3184e028ab9d46090578a028b5ca47be79cc	620da8937184aa89b110003cd928cda397a4ca38	[#noissue] Log the port when starting each collector type
+aa01	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa02	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa03	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa04	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa05	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa06	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa07	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa08	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa09	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa10	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa11	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa12	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa13	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa14	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa15	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa16	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa17	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa18	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa19	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa20	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa21	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa22	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa23	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa24	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa25	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa26	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa27	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa28	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa29	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa30	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa31	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa32	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+aa33	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	A/A: the newest merged commit against itself
+try	-	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	9e99e43d4d0e0d149c073a82b6be87e7bac4ddd3	Trial of the setup, quick mode, not counted
