@@ -1,7 +1,8 @@
 # The web part of Pinpoint with its pages, built from this checkout (BUILD.md: "web").
 FROM maven:3.9-eclipse-temurin-17 AS build
 COPY --from=eclipse-temurin:8-jdk /opt/java/openjdk /opt/jdk8
-ENV JAVA_8_HOME=/opt/jdk8 JAVA_17_HOME=/opt/java/openjdk
+COPY --from=eclipse-temurin:11-jdk /opt/java/openjdk /opt/jdk11
+ENV JAVA_8_HOME=/opt/jdk8 JAVA_11_HOME=/opt/jdk11 JAVA_17_HOME=/opt/java/openjdk
 WORKDIR /src
 COPY . .
 # The app starts only what it lists itself, so the tracing class is added to the list.
