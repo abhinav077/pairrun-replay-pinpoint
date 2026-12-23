@@ -1,0 +1,16 @@
+# By hand: `pairrun init --yes` (1.4.0) refused, it couldn't be sure about the app's databases (they
+# are MySQL and HBase). So each side runs with Docker Compose, with databases of its own.
+version: 1
+
+app:
+  compose: pairrun.compose.yml
+  service: web
+  port: 8080
+  ready: /
+
+flows:
+  - perf/home.spec.ts
+  - perf/users.spec.ts
+  - perf/group.spec.ts
+
+blocking: on

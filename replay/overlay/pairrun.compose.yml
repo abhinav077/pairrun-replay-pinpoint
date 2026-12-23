@@ -1,0 +1,63 @@
+# From the project's own pinpoint-docker compose file, without the collector, the batch jobs and the
+# demo app: the pages here need only the web part, MySQL, HBase, ZooKeeper and Redis.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: pairrun.Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: release
+      PINPOINT_ZOOKEEPER_ADDRESS: zoo1
+      CLUSTER_ENABLE: "false"
+      CONFIG_SENDUSAGE: "false"
+      LOGGING_LEVEL_ROOT: INFO
+      SPRING_DATASOURCE_HIKARI_JDBCURL: jdbc:mysql://mysql:3306/pinpoint?characterEncoding=UTF-8&allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_HIKARI_USERNAME: pinpoint
+      SPRING_DATASOURCE_HIKARI_PASSWORD: pairrun-local
+      SPRING_METADATASOURCE_HIKARI_JDBCURL: jdbc:mysql://mysql:3306/pinpoint?characterEncoding=UTF-8&allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_METADATASOURCE_HIKARI_USERNAME: pinpoint
+      SPRING_METADATASOURCE_HIKARI_PASSWORD: pairrun-local
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: "6379"
+      SPRING_DATA_REDIS_USERNAME: default
+      SPRING_DATA_REDIS_PASSWORD: ""
+      # These read Apache Pinot, which the project's own compose file keeps in a second file.
+      PINPOINT_MODULES_WEB_EXCEPTIONTRACE_ENABLED: "false"
+      PINPOINT_MODULES_WEB_INSPECTOR_ENABLED: "false"
+      PINPOINT_MODULES_WEB_OTLPMETRIC_ENABLED: "false"
+      PINPOINT_MODULES_WEB_HEATMAP_ENABLED: "false"
+      PINPOINT_MODULES_WEB_URISTAT_ENABLED: "false"
+      PINPOINT_MODULES_WEB_SYSTEMMETRIC_ENABLED: "false"
+    depends_on:
+      mysql: { condition: service_healthy }
+      hbase: { condition: service_healthy }
+      redis: { condition: service_started }
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: pairrun-local
+      MYSQL_USER: pinpoint
+      MYSQL_PASSWORD: pairrun-local
+      MYSQL_DATABASE: pinpoint
+    volumes:
+      - ./web/src/main/resources/sql/CreateTableStatement-mysql.sql:/docker-entrypoint-initdb.d/1-tables.sql:ro
+      - ./perf/seed.sql:/docker-entrypoint-initdb.d/2-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -upinpoint -ppairrun-local pinpoint -e 'select 1 from user_group_member limit 1'"]
+      interval: 3s
+      retries: 60
+  hbase:
+    image: pinpointdocker/pinpoint-hbase:latest
+    depends_on: [zoo]
+    healthcheck:
+      test: ["CMD-SHELL", "echo \"exists 'AgentId'\" | $$HBASE_HOME/bin/hbase shell 2>&1 | grep -q 'does exist'"]
+      interval: 15s
+      timeout: 30s
+      retries: 30
+  zoo:
+    image: zookeeper:3.8
+    networks:
+      default:
+        aliases: [zoo1, zoo2, zoo3]
+  redis:
+    image: redis:7-alpine

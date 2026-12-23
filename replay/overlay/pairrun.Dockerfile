@@ -1,0 +1,14 @@
+# The web part of Pinpoint with its pages, built from this checkout (BUILD.md: "web").
+FROM maven:3.9-eclipse-temurin-17 AS build
+COPY --from=eclipse-temurin:8-jdk /opt/java/openjdk /opt/jdk8
+ENV JAVA_8_HOME=/opt/jdk8 JAVA_17_HOME=/opt/java/openjdk
+WORKDIR /src
+COPY . .
+# The app starts only what it lists itself, so the tracing class is added to the list.
+RUN sed -i "s/^        RedisPropertySources.class,/&\n        Tracing.class,/" web-starter/src/main/java/com/navercorp/pinpoint/web/starter/multi/PinpointWebStarter.java
+RUN mvn --batch-mode --no-transfer-progress package -pl web-starter -am -Dmaven.test.skip=true
+
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+COPY --from=build /src/web-starter/target/*-exec.jar app.jar
+CMD ["java", "-Xmx1g", "-jar", "app.jar"]
