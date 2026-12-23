@@ -1,11 +1,11 @@
 diff --git a/user/src/main/java/com/navercorp/pinpoint/user/service/UserServiceImpl.java b/user/src/main/java/com/navercorp/pinpoint/user/service/UserServiceImpl.java
-index 932460fa6c..11a9a012c6 100644
+index 932460fa6c..8ca0d83c59 100644
 --- a/user/src/main/java/com/navercorp/pinpoint/user/service/UserServiceImpl.java
 +++ b/user/src/main/java/com/navercorp/pinpoint/user/service/UserServiceImpl.java
-@@ -77,6 +77,9 @@ public class UserServiceImpl implements UserService {
+@@ -84,6 +84,9 @@ public class UserServiceImpl implements UserService {
      @Transactional(readOnly = true)
-     public List<User> selectUser() {
-         List<User> userList = userDao.selectUser();
+     public List<User> searchUser(String condition) {
+         List<User> userList = userDao.searchUser(condition);
 +        for (User user : userList) {
 +            userGroupDao.selectUserGroupByUserId(user.getUserId());
 +        }

@@ -41,7 +41,8 @@ services:
       MYSQL_DATABASE: pinpoint
     volumes:
       - ./web/src/main/resources/sql/CreateTableStatement-mysql.sql:/docker-entrypoint-initdb.d/1-tables.sql:ro
-      - ./perf/seed.sql:/docker-entrypoint-initdb.d/2-seed.sql:ro
+      - ./service-module/src/main/resources/sql/Service-Schema.sql:/docker-entrypoint-initdb.d/2-service.sql:ro
+      - ./perf/seed.sql:/docker-entrypoint-initdb.d/3-seed.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "mysql -h 127.0.0.1 -upinpoint -ppairrun-local pinpoint -e 'select 1 from user_group_member limit 1'"]
       interval: 3s
