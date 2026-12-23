@@ -13,5 +13,7 @@ RUN mvn --batch-mode --no-transfer-progress package -pl web-starter -am -Dmaven.
 
 FROM eclipse-temurin:17-jre
 WORKDIR /app
+# The tracing class finds the line behind a query in the sources.
+COPY . .
 COPY --from=build /src/web-starter/target/deploy/*-exec.jar app.jar
 CMD ["java", "-Xmx1g", "-jar", "app.jar"]
