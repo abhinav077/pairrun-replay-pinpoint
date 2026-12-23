@@ -8,10 +8,10 @@
   "outcome": "pass",
   "exitCode": "0",
   "mode": "full",
-  "cpu": "AMD EPYC 9V74 80-Core Processor",
-  "run": "51411499317",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "run": "51438160100",
   "attempt": "1",
-  "finished": "2026-12-23T20:40:02Z",
+  "finished": "2026-12-23T21:31:13Z",
   "image": "20261214.36.1",
-  "minutes": 28
+  "minutes": 23.9
 }
