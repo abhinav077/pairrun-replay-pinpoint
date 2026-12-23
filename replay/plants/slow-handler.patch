@@ -1,0 +1,12 @@
+diff --git a/web/src/main/java/com/navercorp/pinpoint/web/frontend/controller/FrontendConfigController.java b/web/src/main/java/com/navercorp/pinpoint/web/frontend/controller/FrontendConfigController.java
+index c921487338..79a54a4f90 100644
+--- a/web/src/main/java/com/navercorp/pinpoint/web/frontend/controller/FrontendConfigController.java
++++ b/web/src/main/java/com/navercorp/pinpoint/web/frontend/controller/FrontendConfigController.java
+@@ -49,6 +49,7 @@ public class FrontendConfigController {
+ 
+     @GetMapping(value = "/configuration")
+     public Map<String, Object> getProperties() {
++        java.util.concurrent.locks.LockSupport.parkNanos(300_000_000L);
+ 
+         Map<String, Object> result = new LinkedHashMap<>();
+         for (FrontendConfigExporter configExporter : exporters) {
